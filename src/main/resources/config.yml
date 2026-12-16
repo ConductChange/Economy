@@ -1,0 +1,6 @@
+history-size: 10
+request-limit: 5
+request-expiry-seconds: 120
+min-pay: {}
+exchange:
+  money: '1'

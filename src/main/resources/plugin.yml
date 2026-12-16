@@ -1,0 +1,39 @@
+name: Economy
+version: ${project.version}
+main: com.plusplus.economy.EconomyPlugin
+author: PlusPlus
+api-version: 1.16
+softdepend: [PlusPlus, Vault]
+permissions:
+  economy.balance:
+    default: true
+  economy.balance.others:
+    default: true
+  economy.balancetop:
+    default: true
+  economy.balancetop.exclude:
+    default: false
+  economy.pay:
+    default: true
+  economy.pay.all:
+    default: op
+  economy.request:
+    default: true
+  economy.cheque:
+    default: true
+  economy.cheque.redeem:
+    default: true
+  economy.exchange:
+    default: true
+  economy.transactions:
+    default: true
+  economy.transactions.others:
+    default: op
+  economy.eco.give:
+    default: op
+  economy.eco.take:
+    default: op
+  economy.eco.set:
+    default: op
+  economy.eco.reset:
+    default: op
