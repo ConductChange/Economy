@@ -1,4 +1,4 @@
-off: '&cThe economy is off right now'
+closed: '&cThe economy is off right now'
 players-only: '&cOnly players can do that'
 no-permission: '&cYou can''t do that'
 unknown-player: '&cNobody called {name} has played here'

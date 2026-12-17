@@ -58,7 +58,7 @@ final class Commands implements TabExecutor {
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (off) {
-            messages.send(sender, "off");
+            messages.send(sender, "closed");
             return true;
         }
         if (sender instanceof Player) {
@@ -84,7 +84,7 @@ final class Commands implements TabExecutor {
                     return eco(sender, args);
             }
         } catch (IllegalStateException e) {
-            messages.send(sender, "off");
+            messages.send(sender, "closed");
             return true;
         }
     }
@@ -161,7 +161,7 @@ final class Commands implements TabExecutor {
             return lines;
         }, async).whenComplete((lines, error) -> server.getScheduler().runTask(plugin, () -> {
             if (error != null) {
-                messages.send(sender, "off");
+                messages.send(sender, "closed");
                 return;
             }
             for (String line : lines) {
