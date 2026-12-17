@@ -174,7 +174,8 @@ final class Cheques implements Listener {
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
                 return;
-            } catch (ExecutionException ignored) {
+            } catch (ExecutionException e) {
+                plugin.getLogger().warning("A cheque couldn't be saved and was undone");
             } catch (TimeoutException e) {
                 plugin.getLogger().severe("Gave up waiting for a cheque to save");
                 continue;
