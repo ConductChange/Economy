@@ -45,7 +45,10 @@ final class History {
         String time = Long.toString(System.currentTimeMillis() / 1000, 36);
         String entry = time + ' ' + type + ' ' + compact(amount) + ' ' + currency.replace(' ', '_') + ' ' + other;
         String unseen = time + ' ' + Character.toUpperCase(type) + entry.substring(time.length() + 2);
-        whenLoaded(player, () -> data.update(player, key, old -> push(old, server.getPlayer(player) != null ? entry : unseen)));
+        whenLoaded(player, () -> {
+            String added = server.getPlayer(player) != null ? entry : unseen;
+            data.update(player, key, old -> push(old, added));
+        });
     }
 
     void whenLoaded(UUID player, Runnable task) {
@@ -97,7 +100,9 @@ final class History {
             if (out.length() > 0) {
                 out.append(';');
             }
-            out.append(entry, 0, type).append(Character.toLowerCase(entry.charAt(type))).append(entry, type + 1, entry.length());
+            out.append(entry, 0, type)
+                    .append(Character.toLowerCase(entry.charAt(type)))
+                    .append(entry, type + 1, entry.length());
         }
         return out.toString();
     }
@@ -110,7 +115,8 @@ final class History {
         for (String text : all.split(";")) {
             String[] parts = text.split(" ", 5);
             if (parts.length == 5 && parts[1].length() == 1) {
-                entries.add(new Entry(Long.parseLong(parts[0], 36), parts[1].charAt(0), parts[2], parts[3].replace('_', ' '), parts[4]));
+                long time = Long.parseLong(parts[0], 36);
+                entries.add(new Entry(time, parts[1].charAt(0), parts[2], parts[3].replace('_', ' '), parts[4]));
             }
         }
         return entries;

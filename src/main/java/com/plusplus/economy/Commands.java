@@ -38,7 +38,8 @@ final class Commands implements TabExecutor {
     private final Requests requests;
     private volatile boolean off;
 
-    Commands(Plugin plugin, VaultApi vault, Config config, Messages messages, History history, Cheques cheques, Excluded excluded) {
+    Commands(Plugin plugin, VaultApi vault, Config config, Messages messages, History history, Cheques cheques,
+             Excluded excluded) {
         this.plugin = plugin;
         this.server = plugin.getServer();
         this.vault = vault;
@@ -96,7 +97,9 @@ final class Commands implements TabExecutor {
                 return false;
             }
             UUID self = ((Player) sender).getUniqueId();
-            List<String> currencies = args.length == 0 ? vault.currencies() : Collections.singletonList(Money.currencyNamed(vault, args[0]));
+            List<String> currencies = args.length == 0
+                    ? vault.currencies()
+                    : Collections.singletonList(Money.currencyNamed(vault, args[0]));
             for (String currency : currencies) {
                 messages.send(sender, "balance", "amount", vault.format(currency, vault.balance(self, currency)));
             }
@@ -151,7 +154,8 @@ final class Commands implements TabExecutor {
             for (int i = (shown - 1) * PAGE; i < Math.min(ranked.size(), shown * PAGE); i++) {
                 UUID player = ranked.get(i);
                 String name = server.getOfflinePlayer(player).getName();
-                lines.add(messages.get("baltop-line", "rank", i + 1, "name", name != null ? name : player.toString().substring(0, 8),
+                String label = name != null ? name : player.toString().substring(0, 8);
+                lines.add(messages.get("baltop-line", "rank", i + 1, "name", label,
                         "amount", vault.format(currency, vault.balance(player, currency))));
             }
             if (self != null) {
@@ -383,7 +387,8 @@ final class Commands implements TabExecutor {
         if (currency != null && entry.amount.indexOf('E') < 0) {
             amount = vault.format(currency, new BigDecimal(entry.amount));
         }
-        String what = messages.get("history-" + Character.toUpperCase(entry.type), "amount", amount, "name", entry.other);
+        String key = "history-" + Character.toUpperCase(entry.type);
+        String what = messages.get(key, "amount", amount, "name", entry.other);
         return messages.get("history-line", "ago", ago(System.currentTimeMillis() / 1000 - entry.time), "what", what);
     }
 
@@ -405,7 +410,9 @@ final class Commands implements TabExecutor {
         if (currency == null) {
             return true;
         }
-        BigDecimal amount = reset ? vault.starting(currency) : money.amount(sender, args[2], currency, action.equals("set"));
+        BigDecimal amount = reset
+                ? vault.starting(currency)
+                : money.amount(sender, args[2], currency, action.equals("set"));
         if (amount == null) {
             return true;
         }
@@ -503,7 +510,8 @@ final class Commands implements TabExecutor {
                 }
                 return args.length == 3 ? matching(vault.currencies(), last) : Collections.emptyList();
             case "exchange":
-                return args.length == 2 || args.length == 3 ? matching(vault.currencies(), last) : Collections.emptyList();
+                boolean currency = args.length == 2 || args.length == 3;
+                return currency ? matching(vault.currencies(), last) : Collections.emptyList();
             case "transactions":
                 return args.length == 1 ? null : Collections.emptyList();
             default:

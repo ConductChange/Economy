@@ -51,7 +51,8 @@ final class Hook implements Listener, EconomyApi {
         command(api, "balancetop", "economy.balancetop", "/balancetop [currency] [page]", "baltop");
         command(api, "pay", "economy.pay", "/pay <player|*> <amount> [currency]");
         command(api, "request", "economy.request",
-                "/request <player> <amount> [currency]\n/request <accept|deny|cancel> <player>\n/request list", "payrequest");
+                "/request <player> <amount> [currency]\n"
+                        + "/request <accept|deny|cancel> <player>\n/request list", "payrequest");
         command(api, "cheque", "economy.cheque", "/cheque <amount> [currency]", "note");
         command(api, "exchange", "economy.exchange", "/exchange <amount> <from> <to>");
         command(api, "transactions", "economy.transactions", "/transactions [player] [page]", "history");

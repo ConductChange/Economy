@@ -145,7 +145,8 @@ final class Requests {
     private void line(List<String> lines, String key, UUID other, Request request) {
         Player online = server.getPlayer(other);
         if (!request.cancelled && online != null) {
-            lines.add(messages.get(key, "name", online.getName(), "amount", vault.format(request.currency, request.amount)));
+            String amount = vault.format(request.currency, request.amount);
+            lines.add(messages.get(key, "name", online.getName(), "amount", amount));
         }
     }
 

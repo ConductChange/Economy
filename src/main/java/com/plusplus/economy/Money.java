@@ -12,7 +12,8 @@ import java.util.regex.Pattern;
 
 final class Money {
 
-    private static final Pattern AMOUNT = Pattern.compile("(\\d[\\d,]{0,40}(?:\\.\\d{1,40})?)([kmbt]?)", Pattern.CASE_INSENSITIVE);
+    private static final Pattern AMOUNT =
+            Pattern.compile("(\\d[\\d,]{0,40}(?:\\.\\d{1,40})?)([kmbt]?)", Pattern.CASE_INSENSITIVE);
     private static final String SUFFIXES = "kmbt";
 
     private final VaultApi vault;
